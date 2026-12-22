@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Make My Wedding — Editorial design tokens (from the Stitch design system).
+ * Spacing uses Tailwind's default 4px scale:
+ *   xs=1  sm=2  md=4  lg=6  xl=8  2xl=12  3xl=16  section=24
+ */
+@theme {
+  --color-ivory: #faf7f2;
+  --color-sand: #efe9e1;
+  --color-panel: #ffffff;
+  --color-charcoal: #2b2b2b;
+  --color-muted-grey: #7a7570;
+  --color-on-surface-variant: #6b6560;
+  --color-champagne: #b89b72;
+  --color-live-dot: #c93b3b;
+  --color-outline: #e0d8ce;
+  --color-outline-variant: #eae3d9;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 78px;
+  --text-display-xl--letter-spacing: -1px;
+  --text-display-xl-mobile: 40px;
+  --text-display-xl-mobile--line-height: 46px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-md: 44px;
+  --text-display-md--line-height: 52px;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md-mobile: 30px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 16px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-eyebrow: 12px;
+  --text-label-eyebrow--line-height: 14px;
+  --text-label-eyebrow--letter-spacing: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* keep anchored sections clear of the sticky header */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-charcoal);
 }
